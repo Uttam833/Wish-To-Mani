@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Happy New Year 2027, Mani ✨</title>
+  <title>For Mani Only 🔒✨</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -53,6 +53,109 @@
         transform: translateY(-110vh) scale(1.2) rotate(360deg);
         opacity: 0;
       }
+    }
+
+    /* Password Lock Screen */
+    #lockScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: linear-gradient(135deg, #1b0a1e 0%, #3d1236 50%, #1a0b2e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #lockScreen.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 360px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      border-radius: 24px;
+      padding: 32px 24px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .lock-icon {
+      font-size: 2.6rem;
+      margin-bottom: 10px;
+    }
+
+    .lock-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.5rem;
+      color: #ffd700;
+      margin-bottom: 6px;
+    }
+
+    .lock-subtitle {
+      font-size: 0.88rem;
+      color: #f8d7e8;
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .password-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      font-size: 1rem;
+      text-align: center;
+      letter-spacing: 3px;
+      outline: none;
+      margin-bottom: 14px;
+      transition: border-color 0.2s ease;
+    }
+
+    .password-input:focus {
+      border-color: #ffd700;
+    }
+
+    .error-msg {
+      color: #ff99b8;
+      font-size: 0.82rem;
+      min-height: 20px;
+      margin-top: 10px;
+    }
+
+    .hint-text {
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.55);
+      margin-top: 14px;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .shake {
+      animation: shake 0.4s ease;
+    }
+
+    /* Main Content */
+    #mainContent {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    #mainContent.visible {
+      display: block;
+      opacity: 1;
     }
 
     .container {
@@ -188,7 +291,7 @@
       color: #ffe6f0;
     }
 
-    /* Interactive Love Letter */
+    /* Interactive Button */
     .btn {
       display: inline-block;
       background: linear-gradient(90deg, #ff4d8d, #ff85a2);
@@ -201,6 +304,8 @@
       cursor: pointer;
       box-shadow: 0 6px 20px rgba(255, 77, 141, 0.45);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
+      width: 100%;
+      max-width: 260px;
     }
 
     .btn:active {
@@ -262,74 +367,123 @@
 <body>
   <div id="particles"></div>
 
-  <div class="container">
-    <div class="badge">Engaged &bull; Wedding on Feb 22, 2027</div>
-    <h1>Happy New Year 2027</h1>
-    <p class="subtitle">To my dearest <strong>Mani</strong> — my favorite chapter begins now ✨</p>
+  <!-- Password Lock Screen -->
+  <div id="lockScreen">
+    <div class="lock-card" id="lockCard">
+      <div class="lock-icon">🔒</div>
+      <div class="lock-title">For Mani Only</div>
+      <p class="lock-subtitle">Enter the secret password to unlock your New Year 2027 surprise ✨</p>
+      <input
+        type="password"
+        id="passwordInput"
+        class="password-input"
+        placeholder="Enter password"
+        autocomplete="off"
+        onkeydown="if(event.key==='Enter') checkPassword()"
+      />
+      <button class="btn" onclick="checkPassword()">Unlock Surprise ❤️</button>
+      <div class="error-msg" id="errorMsg"></div>
+      <p class="hint-text">Hint: Our special date in February (DDMM)</p>
+    </div>
+  </div>
 
-    <!-- Wedding Countdown -->
-    <div class="card">
-      <div class="card-title">Countdown to Our Forever 💍</div>
-      <div class="countdown">
-        <div class="time-box">
-          <span class="time-num" id="days">00</span>
-          <span class="time-label">Days</span>
+  <!-- Main Website Content -->
+  <div id="mainContent">
+    <div class="container">
+      <div class="badge">Engaged &bull; Wedding on Feb 22, 2027</div>
+      <h1>Happy New Year 2027</h1>
+      <p class="subtitle">To my dearest <strong>Mani</strong> — my favorite chapter begins now ✨</p>
+
+      <!-- Wedding Countdown -->
+      <div class="card">
+        <div class="card-title">Countdown to Our Forever 💍</div>
+        <div class="countdown">
+          <div class="time-box">
+            <span class="time-num" id="days">00</span>
+            <span class="time-label">Days</span>
+          </div>
+          <div class="time-box">
+            <span class="time-num" id="hours">00</span>
+            <span class="time-label">Hours</span>
+          </div>
+          <div class="time-box">
+            <span class="time-num" id="minutes">00</span>
+            <span class="time-label">Mins</span>
+          </div>
+          <div class="time-box">
+            <span class="time-num" id="seconds">00</span>
+            <span class="time-label">Secs</span>
+          </div>
         </div>
-        <div class="time-box">
-          <span class="time-num" id="hours">00</span>
-          <span class="time-label">Hours</span>
-        </div>
-        <div class="time-box">
-          <span class="time-num" id="minutes">00</span>
-          <span class="time-label">Mins</span>
-        </div>
-        <div class="time-box">
-          <span class="time-num" id="seconds">00</span>
-          <span class="time-label">Secs</span>
+        <p class="countdown-note">Until I finally call you my wife on February 22, 2027 ❤️</p>
+      </div>
+
+      <!-- Photo Memories -->
+      <div class="card">
+        <div class="card-title">My Favorite Moments With You 📸</div>
+        <div class="gallery">
+          <div class="photo-card">
+            <img src="images/1.jpg" alt="Mani and me in matching sunglasses">
+            <div class="photo-caption">Matching shades, matching hearts — ready for 2027 together 😎✨</div>
+          </div>
+          <div class="photo-card">
+            <img src="images/2.jpg" alt="Engagement moment with Mani">
+            <div class="photo-caption">From engagement smiles to forever by my side 💍❤️</div>
+          </div>
+          <div class="photo-card">
+            <img src="images/3.jpg" alt="With family celebrating our engagement">
+            <div class="photo-caption">Blessed with love and family — can't wait for February 22 🌸</div>
+          </div>
         </div>
       </div>
-      <p class="countdown-note">Until I finally call you my wife on February 22, 2027 ❤️</p>
-    </div>
 
-    <!-- Photo Memories -->
-    <div class="card">
-      <div class="card-title">My Favorite Moments With You 📸</div>
-      <div class="gallery">
-        <div class="photo-card">
-          <img src="images/1.jpg" alt="Mani and me in matching sunglasses">
-          <div class="photo-caption">Matching shades, matching hearts — ready for 2027 together 😎✨</div>
-        </div>
-        <div class="photo-card">
-          <img src="images/2.jpg" alt="Engagement moment with Mani">
-          <div class="photo-caption">From engagement smiles to forever by my side 💍❤️</div>
-        </div>
-        <div class="photo-card">
-          <img src="images/3.jpg" alt="With family celebrating our engagement">
-          <div class="photo-caption">Blessed with love and family — can't wait for February 22 🌸</div>
+      <!-- Interactive New Year Letter -->
+      <div class="card">
+        <div class="card-title">A Little Note For You 💌</div>
+        <button class="btn" id="openBtn" onclick="openLetter(event)">Tap to Open My Wish</button>
+        <div class="letter-box" id="letterBox">
+          <p>Dear Mani,</p>
+          <br />
+          <p>As 2027 begins, my heart is full of gratitude for having you in my life. Getting engaged to you was the best part of last year, and I can’t wait for February 22 when we officially begin our forever together.</p>
+          <br />
+          <p>May this New Year bring you endless happiness, peace, good health, and every dream your heart wishes for. I promise to stand by your side, make you smile every day, and love you more with every passing year.</p>
+          <br />
+          <p>Happy New Year, my love. Soon to be my wife! 💍✨</p>
+          <div class="signature">Forever Yours ❤️</div>
         </div>
       </div>
-    </div>
 
-    <!-- Interactive New Year Letter -->
-    <div class="card">
-      <div class="card-title">A Little Note For You 💌</div>
-      <button class="btn" id="openBtn" onclick="openLetter(event)">Tap to Open My Wish</button>
-      <div class="letter-box" id="letterBox">
-        <p>Dear Mani,</p>
-        <br />
-        <p>As 2027 begins, my heart is full of gratitude for having you in my life. Getting engaged to you was the best part of last year, and I can’t wait for February 22 when we officially begin our forever together.</p>
-        <br />
-        <p>May this New Year bring you endless happiness, peace, good health, and every dream your heart wishes for. I promise to stand by your side, make you smile every day, and love you more with every passing year.</p>
-        <br />
-        <p>Happy New Year, my love. Soon to be my wife! 💍✨</p>
-        <div class="signature">Forever Yours ❤️</div>
-      </div>
+      <div class="footer">Made with love for Mani &bull; New Year 2027</div>
     </div>
-
-    <div class="footer">Made with love for Mani &bull; New Year 2027</div>
   </div>
 
   <script>
+    // Change your secret password here
+    const SECRET_PASSWORD = '2202';
+
+    function checkPassword() {
+      const input = document.getElementById('passwordInput').value.trim();
+      const errorMsg = document.getElementById('errorMsg');
+      const lockCard = document.getElementById('lockCard');
+      const lockScreen = document.getElementById('lockScreen');
+      const mainContent = document.getElementById('mainContent');
+
+      if (input.toLowerCase() === SECRET_PASSWORD.toLowerCase()) {
+        errorMsg.textContent = '';
+        document.title = 'Happy New Year 2027, Mani ✨';
+        mainContent.classList.add('visible');
+        lockScreen.classList.add('unlocked');
+        setTimeout(() => {
+          lockScreen.style.display = 'none';
+        }, 650);
+      } else {
+        errorMsg.textContent = 'Oops! Wrong password, try again ❤️';
+        lockCard.classList.remove('shake');
+        void lockCard.offsetWidth; // trigger reflow to restart shake
+        lockCard.classList.add('shake');
+      }
+    }
+
     // Wedding date: February 22, 2027
     const WEDDING_DATE = new Date('2027-02-22T00:00:00').getTime();
 
