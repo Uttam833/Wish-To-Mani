@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027, Mani ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #1b0a1e 0%, #3d1236 50%, #1a0b2e 100%);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      text-align: center;
+      padding-bottom: 40px;
+    }
+
+    /* Floating sparkles / hearts background */
+    #particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      bottom: -20px;
+      color: rgba(255, 192, 203, 0.75);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8) rotate(0deg);
+        opacity: 0;
+      }
+      15% { opacity: 1; }
+      85% { opacity: 0.9; }
+      100% {
+        transform: translateY(-110vh) scale(1.2) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 28px 18px;
+    }
+
+    /* Hero Section */
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      color: #ffd700;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      backdrop-filter: blur(6px);
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.1rem;
+      line-height: 1.15;
+      background: linear-gradient(90deg, #ffd700, #ffb6c1, #fff1a8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+      text-shadow: 0 4px 18px rgba(255, 182, 193, 0.25);
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: #f8d7e8;
+      font-weight: 300;
+      margin-bottom: 22px;
+    }
+
+    /* Glass Card */
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px;
+      padding: 20px 18px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      color: #ffd700;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    /* Countdown */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .time-box {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 215, 0, 0.25);
+      border-radius: 14px;
+      padding: 12px 6px;
+    }
+
+    .time-num {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #fff;
+      display: block;
+      line-height: 1.1;
+    }
+
+    .time-label {
+      font-size: 0.68rem;
+      color: #f0b8d0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .countdown-note {
+      font-size: 0.82rem;
+      color: #f5d8e6;
+      margin-top: 12px;
+    }
+
+    /* Photo Gallery */
+    .gallery {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+
+    .gallery::-webkit-scrollbar {
+      display: none;
+    }
+
+    .photo-card {
+      flex: 0 0 85%;
+      scroll-snap-align: center;
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 310px;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .photo-caption {
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: #ffe6f0;
+    }
+
+    /* Interactive Love Letter */
+    .btn {
+      display: inline-block;
+      background: linear-gradient(90deg, #ff4d8d, #ff85a2);
+      color: #fff;
+      border: none;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 77, 141, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .letter-box {
+      display: none;
+      text-align: left;
+      margin-top: 16px;
+      padding: 18px;
+      background: rgba(255, 245, 248, 0.1);
+      border-left: 3px solid #ffd700;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: #fff2f6;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .letter-box.show {
+      display: block;
+    }
+
+    .signature {
+      margin-top: 12px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.7rem;
+      color: #ffd700;
+      text-align: right;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .footer {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.6);
+      margin-top: 12px;
+    }
+
+    /* Heart burst */
+    .burst-heart {
+      position: fixed;
+      font-size: 20px;
+      pointer-events: none;
+      z-index: 999;
+      animation: burst 1.2s ease-out forwards;
+    }
+
+    @keyframes burst {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.4); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div id="particles"></div>
+
+  <div class="container">
+    <div class="badge">Engaged &bull; Wedding on Feb 22, 2027</div>
+    <h1>Happy New Year 2027</h1>
+    <p class="subtitle">To my dearest <strong>Mani</strong> — my favorite chapter begins now ✨</p>
+
+    <!-- Wedding Countdown -->
+    <div class="card">
+      <div class="card-title">Countdown to Our Forever 💍</div>
+      <div class="countdown">
+        <div class="time-box">
+          <span class="time-num" id="days">00</span>
+          <span class="time-label">Days</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="hours">00</span>
+          <span class="time-label">Hours</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="minutes">00</span>
+          <span class="time-label">Mins</span>
+        </div>
+        <div class="time-box">
+          <span class="time-num" id="seconds">00</span>
+          <span class="time-label">Secs</span>
+        </div>
+      </div>
+      <p class="countdown-note">Until I finally call you my wife on February 22, 2027 ❤️</p>
+    </div>
+
+    <!-- Photo Memories -->
+    <div class="card">
+      <div class="card-title">My Favorite Moments With You 📸</div>
+      <div class="gallery">
+        <div class="photo-card">
+          <img src="images/1000501207.jpg" alt="Mani and me in matching sunglasses">
+          <div class="photo-caption">Matching shades, matching hearts — ready for 2027 together 😎✨</div>
+        </div>
+        <div class="photo-card">
+          <img src="images/1000500830.jpg" alt="Engagement moment with Mani">
+          <div class="photo-caption">From engagement smiles to forever by my side 💍❤️</div>
+        </div>
+        <div class="photo-card">
+          <img src="images/1000501200.jpg" alt="With family celebrating our engagement">
+          <div class="photo-caption">Blessed with love and family — can't wait for February 22 🌸</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive New Year Letter -->
+    <div class="card">
+      <div class="card-title">A Little Note For You 💌</div>
+      <button class="btn" id="openBtn" onclick="openLetter(event)">Tap to Open My Wish</button>
+      <div class="letter-box" id="letterBox">
+        <p>Dear Mani,</p>
+        <br />
+        <p>As 2027 begins, my heart is full of gratitude for having you in my life. Getting engaged to you was the best part of last year, and I can’t wait for February 22 when we officially begin our forever together.</p>
+        <br />
+        <p>May this New Year bring you endless happiness, peace, good health, and every dream your heart wishes for. I promise to stand by your side, make you smile every day, and love you more with every passing year.</p>
+        <br />
+        <p>Happy New Year, my love. Soon to be my wife! 💍✨</p>
+        <div class="signature">Forever Yours ❤️</div>
+      </div>
+    </div>
+
+    <div class="footer">Made with love for Mani &bull; New Year 2027</div>
+  </div>
+
+  <script>
+    // Wedding date: February 22, 2027
+    const WEDDING_DATE = new Date('2027-02-22T00:00:00').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = Math.max(0, WEDDING_DATE - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Floating background particles
+    const symbols = ['✨', '❤️', '💖', '🌸', '⭐'];
+    const particles = document.getElementById('particles');
+    for (let i = 0; i < 22; i++) {
+      const el = document.createElement('div');
+      el.className = 'particle';
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (12 + Math.random() * 16) + 'px';
+      el.style.animationDuration = (7 + Math.random() * 8) + 's';
+      el.style.animationDelay = Math.random() * 6 + 's';
+      particles.appendChild(el);
+    }
+
+    // Open letter + heart burst
+    function openLetter(e) {
+      const box = document.getElementById('letterBox');
+      const btn = document.getElementById('openBtn');
+      box.classList.add('show');
+      btn.textContent = 'Happy New Year 2027, Mani ✨';
+
+      for (let i = 0; i < 16; i++) {
+        const h = document.createElement('span');
+        h.className = 'burst-heart';
+        h.textContent = i % 2 === 0 ? '❤️' : '✨';
+        h.style.left = e.clientX + 'px';
+        h.style.top = e.clientY + 'px';
+        const angle = (Math.PI * 2 * i) / 16;
+        const dist = 70 + Math.random() * 80;
+        h.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        h.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1200);
+      }
+    }
+  </script>
+</body>
+</html>
